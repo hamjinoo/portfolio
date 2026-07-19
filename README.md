@@ -1,98 +1,92 @@
-# Jinwoo Kim — Applied AI Engineer Portfolio
+# 홍진우의 AI 포트폴리오
 
-웹 제품을 만들던 경험을 바탕으로, LLM/RAG를 실제 서비스 문제에 연결하고 **검색·답변·평가 실패를 설명할 수 있는 Applied AI Engineer**를 준비하고 있습니다.
+안녕하세요. 저는 **긴 문서에서 필요한 내용을 찾아 근거와 함께 답하는 AI**를 만들고 있는 홍진우입니다.
 
-## Featured Project — gongo-rag
+지금 가장 중요하게 만드는 프로젝트는 `gongo-rag`입니다.
 
-한국어 정부 지원사업 공고문을 검색하고, 근거를 인용해 답하며 근거가 없을 때는 답변을 거절하는 RAG 프로젝트입니다.
+## 이 저장소는 무엇인가요?
 
-| 항목 | 내용 |
-|---|---|
-| 해결하려는 문제 | 긴 공고문에서 신청 자격·지원 금액·기한을 빠르게 찾고 근거와 함께 답하기 |
-| 현재 구현 | PDF 추출, chunking, 직접 구현한 BM25, 한국어 SBERT 의미 검색, 근거 답변, 골든셋 36문항, Hit@k·no-answer 평가 |
-| 현재 상태 | v0 기준선 완료, 현업형 검색·평가 구조로 전환 중 |
-| 다음 구조 | LangChain, ChromaDB, Kiwi BM25, RRF, CrossEncoder reranking, LangGraph, Ragas, FastAPI, Docker |
-| 현재 한계 | BM25 Hit@3 16/30은 dev/test 분리 전 탐색 결과이며 최종 성능이 아님 |
+학교 작품 전시회에 가면 입구에 안내판이 있습니다.
 
-- [프로젝트 코드·실행 방법](https://github.com/hamjinoo/gongo-rag)
-- [RAG 전체 그림·12주 실행 지도](https://github.com/hamjinoo/ai-engineer-study/blob/main/rag/RAG-%EC%A0%84%EC%B2%B4%EC%A7%80%EB%8F%84.md)
-- [학습·개념·면접 준비 근거](https://github.com/hamjinoo/ai-engineer-study)
+이 `portfolio` 저장소도 같은 역할을 합니다.
 
-이 프로젝트에서 보여주려는 핵심은 라이브러리 목록이 아니라 다음의 개선 과정입니다.
+- 이곳: 어떤 프로젝트를 만들고 있는지 알려주는 **안내판**
+- [`gongo-rag`](https://github.com/hamjinoo/gongo-rag): 실제 코드와 시험 결과가 있는 **대표 작품**
+- [`ai-engineer-study`](https://github.com/hamjinoo/ai-engineer-study): 무엇을 왜 공부하는지 적은 **학습 지도**
+
+그래서 이 저장소에는 여러 연습 프로젝트를 쌓아두지 않습니다. 가장 중요한 프로젝트로 바로 갈 수 있게 길만 안내합니다.
+
+## 대표 프로젝트: gongo-rag
+
+정부 지원사업 공고문은 길고 어려운 말이 많습니다.
+
+`gongo-rag`는 이런 질문에 답하는 AI입니다.
+
+- “누가 신청할 수 있나요?”
+- “얼마까지 지원받을 수 있나요?”
+- “언제까지 신청해야 하나요?”
+
+답을 찾지 못하면 아는 척하지 않고 `정보 없음`이라고 말하게 만드는 것이 목표입니다.
+
+### RAG가 무엇인가요?
+
+RAG는 **책을 펴놓고 시험을 보는 로봇**과 비슷합니다.
 
 ```text
-고정 평가셋
-→ BM25·embedding 기준선
-→ 한국어 hybrid 검색
-→ reranking 전후 비교
-→ 근거 부족 시 재검색·거절
-→ 검색 실패와 답변 실패를 분리한 평가
+질문을 받는다
+→ 문서에서 관련 부분을 찾는다
+→ 가장 도움이 되는 내용을 고른다
+→ 찾은 내용만 보고 답한다
+→ 답과 근거가 맞는지 시험한다
 ```
 
-## Repository Guide
+모든 내용을 외우는 대신, 필요할 때 정확한 부분을 찾아 읽는 방식입니다.
 
-| 저장소 | 역할 |
+## 지금 어디까지 만들었나요?
+
+| 완료한 것 | 쉽게 설명하면 |
 |---|---|
-| [`gongo-rag`](https://github.com/hamjinoo/gongo-rag) | 대표 프로젝트의 코드, 테스트, 골든셋, 실험 |
-| [`ai-engineer-study`](https://github.com/hamjinoo/ai-engineer-study) | RAG 학습 지도, 개념 설명, LLM 원리 학습 |
-| `portfolio` | 대표 결과와 기존 제품 개발 경험을 연결하는 허브 |
+| 공고문 PDF 3개 준비 | AI가 읽을 교과서 |
+| 질문 36개 작성 | AI가 풀 시험 문제 |
+| 문서를 작은 조각으로 나누기 | 필요한 페이지를 찾기 쉽게 정리 |
+| BM25 검색 | 질문과 같은 단어가 있는 부분 찾기 |
+| 의미 검색 | 표현이 달라도 뜻이 비슷한 부분 찾기 |
+| 검색·답변 테스트 | 코드가 바뀌어도 기본 기능이 깨지지 않는지 확인 |
+| 숫자 근거 검사 | 지원 금액이나 날짜를 지어내지 않았는지 확인 |
 
-## Product Engineering Projects
+현재 핵심 테스트는 **17개 모두 통과**합니다.
 
-기존 프론트엔드·백엔드 프로젝트는 AI 기능을 실제 사용자 흐름에 연결할 수 있는 제품 개발 기반을 보여줍니다.
+BM25의 연습 점수는 30문제 중 16문제를 찾은 **16/30**입니다. 아직 문제를 연습용과 최종 시험용으로 나누기 전이라서, 완성된 최종 점수는 아닙니다.
 
-### FlowSync — SaaS Landing Page
+## 다음에는 무엇을 하나요?
 
-**Stack**: Next.js, Tailwind CSS, TypeScript
+1. 36문제를 연습용과 최종 시험용으로 나눕니다.
+2. 현재 검색 점수를 기준점으로 저장합니다.
+3. 단어 검색과 의미 검색을 합칩니다.
+4. `reranker`가 검색 결과를 다시 읽고 좋은 근거를 위로 올리게 합니다.
+5. 근거가 부족하면 한 번 더 찾고, 그래도 없으면 거절하게 합니다.
+6. 다른 사람도 실행할 수 있는 API와 Docker 환경을 만듭니다.
 
-전환을 고려한 workflow automation SaaS 랜딩 페이지입니다. Hero, 가격표, 후기, 다크 모드와 반응형 레이아웃을 구현했습니다.
+전체 순서는 [RAG 전체 지도](https://github.com/hamjinoo/ai-engineer-study/blob/main/rag/RAG-%EC%A0%84%EC%B2%B4%EC%A7%80%EB%8F%84.md)에 쉽게 정리했습니다.
 
-[`landing-page/`](./landing-page)
+## 어디를 보면 되나요?
 
-### Analytix — SaaS Admin Dashboard
+처음 보는 분은 아래 순서대로 보면 됩니다.
 
-**Stack**: Next.js, Tailwind CSS, Recharts, TypeScript
+1. [gongo-rag 소개와 실행 방법](https://github.com/hamjinoo/gongo-rag#readme)
+2. [RAG 전체 지도](https://github.com/hamjinoo/ai-engineer-study/blob/main/rag/RAG-%EC%A0%84%EC%B2%B4%EC%A7%80%EB%8F%84.md)
+3. [12주 일정표](https://github.com/hamjinoo/ai-engineer-study/blob/main/rag/00-plan/ROADMAP.md)
 
-KPI 카드, 데이터 테이블, 여러 형태의 차트와 반응형 사이드바를 포함한 analytics dashboard입니다.
+## 기술을 확인하는 분께
 
-[`saas-dashboard/`](./saas-dashboard)
+- 현재 기반: Python, BM25, Sentence Transformers, OpenAI API, Streamlit
+- 다음 구조: LangChain, ChromaDB, RRF, CrossEncoder, LangGraph, Ragas
+- 서비스 단계: FastAPI, Docker
 
-### TabFlow — Chrome Extension
+기술을 많이 적는 것보다 **무엇이 실패했고, 어떤 변경으로 얼마나 좋아졌는지 설명하는 것**을 더 중요하게 생각합니다.
 
-**Stack**: Chrome Manifest V3, Vanilla JavaScript
+## 만든 사람
 
-탭 검색, 중복 감지, 도메인 그룹화와 키보드 탐색을 제공하는 탭 관리 확장 프로그램입니다.
+**홍진우**
 
-[`chrome-extension/`](./chrome-extension)
-
-### Stripe Subscription API
-
-**Stack**: Node.js, Express 5, Stripe API
-
-JWT 인증, Stripe Checkout, webhook, customer portal과 구독 lifecycle을 다루는 API 프로젝트입니다.
-
-[`stripe-api/`](./stripe-api)
-
-### PriceHawk — Scraping & Automation Dashboard
-
-**Stack**: Next.js, Tailwind CSS, Recharts, TypeScript
-
-경쟁사 가격 추적, 이력 차트, 알림, scheduler와 CSV export 흐름을 담은 dashboard입니다.
-
-[`scraping-dashboard/`](./scraping-dashboard)
-
-## Technical Focus
-
-| 영역 | 현재 근거 | 다음 적용 |
-|---|---|---|
-| Applied AI | Python, RAG, BM25, embeddings, 직접 평가 | hybrid retrieval, reranking, Ragas |
-| AI orchestration | Python 함수 기반 RAG | LangChain, LangGraph |
-| Backend | Node.js, Express | FastAPI |
-| Frontend | React, Next.js, TypeScript, Tailwind CSS | RAG 결과·근거 화면 |
-| Delivery | Vercel 프로젝트 구조 | Docker 기반 RAG 실행 환경 |
-
-## Contact
-
-**Jinwoo Kim**
-
-Applied AI / AI Product Engineer
+Applied AI / AI Product Engineer를 목표로 공부하고 있습니다.
